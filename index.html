@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI每日动态 - 2026年3月12日</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>AI每日动态</h1>
+        <p class="update-time">最后更新: <span id="lastUpdate">加载中...</span></p>
+        <p class="subtitle">跟踪全球AI最新发展 · 每日更新</p>
+    </header>
+
+    <main>
+        <!-- 板块一：政府/监管新闻 -->
+        <section class="news-section" id="government-news">
+            <h2>📋 政府/监管动态</h2>
+            <div class="news-container" id="government-container">
+                <!-- 动态加载政府/监管新闻 -->
+            </div>
+        </section>
+
+        <!-- 板块二：行业应用资讯 -->
+        <section class="news-section" id="industry-news">
+            <h2>🚀 行业应用资讯</h2>
+            <div class="news-container" id="industry-container">
+                <!-- 动态加载行业应用资讯 -->
+            </div>
+        </section>
+
+        <!-- 板块三：知名AI博主内容 -->
+        <section class="news-section" id="blogger-news">
+            <h2>🎤 知名AI博主观点</h2>
+            <div class="news-container" id="blogger-container">
+                <!-- 动态加载博主内容 -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 AI每日动态 | 自动更新系统</p>
+        <button id="refreshBtn" onclick="loadAllNews()">刷新内容</button>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

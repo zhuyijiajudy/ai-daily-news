@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI每日动态 - 部署指南</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .deploy-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .deploy-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .deploy-header h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .deploy-header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .deploy-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .deploy-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .deploy-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .deploy-card h3 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .deploy-card .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .badge.recommended {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .deploy-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .deploy-card li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+
+        .deploy-card li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .deploy-card .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .deploy-card .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .quick-start {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 50px;
+        }
+
+        .quick-start h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            position: relative;
+            padding: 20px 20px 20px 60px;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-list li:before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step-list h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .step-list code {
+            background: #f5f5f5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #667eea;
+        }
+
+        .links-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .links-section h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .link-item {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px);
+            background: #f0f0f0;
+        }
+
+        .link-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link-item a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+
+        .video-tutorial {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .video-tutorial h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 AI每日动态 - 部署指南</h1>
+        <p>5分钟让团队成员都能访问您的AI新闻网页</p>
+    </header>
+
+    <main class="deploy-container">
+        <!-- 推荐方案 -->
+        <section class="deploy-options">
+            <div class="deploy-card">
+                <span class="badge recommended">强烈推荐</span>
+                <h3>Vercel 部署</h3>
+                <ul>
+                    <li>部署速度最快 ⚡</li>
+                    <li>全球CDN加速 🌍</li>
+                    <li>自动HTTPS 🔒</li>
+                    <li>完全免费 💰</li>
+                    <li>2分钟完成 ⏱️</li>
+                </ul>
+                <a href="https://vercel.com" target="_blank" class="btn">开始部署</a>
+            </div>
+
+            <div class="deploy-card">
+                <span class="badge">免费稳定</span>
+                <h3>GitHub Pages</h3>
+                <ul>
+                    <li>完全免费 💰</li>
+                    <li>稳定可靠 ✅</li>
+                    <li>支持自定义域名 🌐</li>
+                    <li>3分钟完成 ⏱️</li>
+                    <li>适合长期使用 📅</li>
+                </ul>
+                <a href="https://pages.github.com" target="_blank" class="btn">开始部署</a>
+            </div>
+
+            <div class="deploy-card">
+                <span class="badge">拖拽部署</span>
+                <h3>Netlify</h3>
+                <ul>
+                    <li>拖拽上传 📤</li>
+                    <li>完全免费 💰</li>
+                    <li>表单支持 📝</li>
+                    <li>2分钟完成 ⏱️</li>
+                    <li>功能丰富 🎯</li>
+                </ul>
+                <a href="https://netlify.com" target="_blank" class="btn">开始部署</a>
+            </div>
+        </section>
+
+        <!-- 快速开始 -->
+        <section class="quick-start">
+            <h2>⚡ 快速开始（Vercel方法）</h2>
+            <ol class="step-list">
+                <li>
+                    <h4>创建GitHub仓库</h4>
+                    <p>访问 <a href="https://github.com/new" target="_blank">github.com/new</a> 创建新仓库，命名为 <code>ai-daily-news</code>，选择Public</p>
+                </li>
+                <li>
+                    <h4>推送代码到GitHub</h4>
+                    <p>在终端执行：</p>
+                    <pre><code>cd /Users/yijiazhu/WorkBuddy/20260312135416
+git remote add origin https://github.com/YOUR_USERNAME/ai-daily-news.git
+git branch -M main
+git push -u origin main</code></pre>
+                </li>
+                <li>
+                    <h4>在Vercel部署</h4>
+                    <p>访问 <a href="https://vercel.com" target="_blank">vercel.com</a>，使用GitHub登录，选择仓库并点击Deploy</p>
+                </li>
+                <li>
+                    <h4>获取访问链接</h4>
+                    <p>部署完成后，Vercel会提供链接，例如：<code>https://ai-daily-news.vercel.app</code></p>
+                </li>
+                <li>
+                    <h4>分享给团队</h4>
+                    <p>将链接发送给团队成员，他们就可以在任何地方访问了！</p>
+                </li>
+            </ol>
+
+            <div class="note">
+                <strong>💡 提示：</strong> 将 <code>YOUR_USERNAME</code> 替换为您的GitHub用户名
+            </div>
+        </section>
+
+        <!-- 相关链接 -->
+        <section class="links-section">
+            <h2>📚 相关文档和工具</h2>
+            <div class="links-grid">
+                <div class="link-item">
+                    <a href="QUICK_DEPLOY.md" target="_blank">📖 快速部署指南</a>
+                    <p>5分钟完整部署步骤</p>
+                </div>
+                <div class="link-item">
+                    <a href="DEPLOY.md" target="_blank">📘 详细部署指南</a>
+                    <p>多种部署方案详解</p>
+                </div>
+                <div class="link-item">
+                    <a href="DEPLOY_FLOW.md" target="_blank">🔄 部署流程图</a>
+                    <p>可视化部署流程</p>
+                </div>
+                <div class="link-item">
+                    <a href="USAGE.md" target="_blank">📱 使用指南</a>
+                    <p>如何使用和维护网页</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 自动更新 -->
+        <section class="quick-start" style="margin-top: 50px;">
+            <h2>🔄 设置自动更新（可选）</h2>
+            <p style="text-align: center; margin-bottom: 20px;">设置定时任务，每天自动更新数据并部署</p>
+            <pre style="background: #f5f5f5; padding: 20px; border-radius: 10px; overflow-x: auto;"><code># 编辑crontab
+crontab -e
+
+# 添加以下行（每天早上8点自动更新并部署）
+0 8 * * * cd /Users/yijiazhu/WorkBuddy/20260312135416 && ./auto-update-and-deploy.sh</code></pre>
+        </section>
+
+        <!-- 视频教程 -->
+        <section class="video-tutorial">
+            <h2>🎥 视频教程</h2>
+            <p>需要更多帮助？观看详细的视频教程</p>
+            <div style="margin-top: 20px;">
+                <a href="https://www.youtube.com/results?search_query=vercel+deploy+github+pages+tutorial" target="_blank" class="btn" style="margin: 0 10px;">Vercel教程</a>
+                <a href="https://www.youtube.com/results?search_query=github+pages+tutorial" target="_blank" class="btn" style="margin: 0 10px;">GitHub Pages教程</a>
+            </div>
+        </section>
+
+        <!-- 常见问题 -->
+        <section class="quick-start" style="margin-top: 50px;">
+            <h2>❓ 常见问题</h2>
+            <div style="background: white; border-radius: 10px; padding: 20px; margin-top: 20px;">
+                <details style="margin-bottom: 15px;">
+                    <summary style="font-weight: 600; cursor: pointer; color: #333;">Q: 部署后看不到数据？</summary>
+                    <p style="margin-top: 10px; color: #666;">等待2-3分钟让CDN缓存刷新，或者清除浏览器缓存后重试。</p>
+                </details>
+                <details style="margin-bottom: 15px;">
+                    <summary style="font-weight: 600; cursor: pointer; color: #333;">Q: 如何更新数据？</summary>
+                    <p style="margin-top: 10px; color: #666;">运行 <code>python3 update_ai_news.py</code>，然后 <code>git push</code>，部署会自动更新。</p>
+                </details>
+                <details style="margin-bottom: 15px;">
+                    <summary style="font-weight: 600; cursor: pointer; color: #333;">Q: 可以更改网页样式吗？</summary>
+                    <p style="margin-top: 10px; color: #666;">可以！编辑 <code>styles.css</code> 文件，提交后重新部署即可。</p>
+                </details>
+                <details style="margin-bottom: 15px;">
+                    <summary style="font-weight: 600; cursor: pointer; color: #333;">Q: 需要多少成本？</summary>
+                    <p style="margin-top: 10px; color: #666;">所有推荐方案都是免费的！个人使用完全够用。</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- 联系支持 -->
+        <section style="text-align: center; margin-top: 50px; padding: 40px; background: white; border-radius: 15px;">
+            <h2>🎉 开始部署吧！</h2>
+            <p style="font-size: 1.2em; color: #666; margin: 20px 0;">按照上面的步骤，您可以在5分钟内完成部署</p>
+            <p style="color: #888;">部署成功后，团队成员就可以在任何地方访问您的AI新闻网页了！</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 AI每日动态 | 完全免费的AI动态追踪系统</p>
+    </footer>
+</body>
+</html>

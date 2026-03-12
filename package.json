@@ -1,0 +1,14 @@
+{
+  "name": "ai-news-daily",
+  "version": "1.0.0",
+  "description": "AI每日动态追踪网页",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Starting server...' && python3 -m http.server 8080"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "keywords": ["AI", "news", "daily", "automation"],
+  "author": "",
+  "license": "MIT"
+}
